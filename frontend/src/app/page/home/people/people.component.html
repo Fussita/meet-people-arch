@@ -1,0 +1,63 @@
+
+<div class="home-card-cont">
+    <div class="home-card-main">
+        
+        @if ( this.listPerson.length == 0 ) {
+            NONE
+        } @else {
+
+            <div class="home-card-img-cont">
+                <img id="card-img" class="home-card-img" src={{target.image[indexImage]}}>
+            </div>
+                            
+            @if ( onPersonDescription ) {
+            <div class="home-card-description">
+                <div class="home-card-description-text-cont">
+                    <p class="charac-desc-title">Description</p>  
+                </div>
+                <div class="home-card-description-text-cont">
+                    <p class="charac-desc">Name </p> 
+                    <p class="data"> {{ target.name }} </p>
+                </div>
+                <div class="home-card-description-text-cont">
+                    <p class="charac-desc">Age </p> 
+                    <p class="data"> {{ target.age }} </p>
+                </div>
+                <div class="home-card-description-text-cont">
+                    <p class="charac-desc">Gender </p> 
+                    <p class="data"> {{ target.gender }} </p>
+                </div>
+                <div class="home-card-description-text-cont">
+                    <p class="charac-desc">Preference </p> 
+                    <p class="data"> {{ target.genderPreference }} </p>
+                </div>
+                <div class="home-card-description-text-cont">
+                    <p class="charac-desc">Description </p> 
+                    <p class="data"> {{ target.description }} </p>
+                </div>
+                <div class="home-card-description-text-cont">
+                    <p class="charac-desc">Location </p> 
+                    <p class="data"> {{ 'CANADA' }} </p>
+                </div>
+            </div>
+            }
+        }
+
+    </div>
+
+    <div class="home-card-bottom">
+        <div class="home-card-bar">
+            <img (click)="onDislike()"
+                class="icn-bar-button" type="image/x-icon" src="../../../assets/image/close.png">
+            <img (click)="onLike()"
+                class="icn-bar-button" type="image/x-icon" src="../../../assets/image/heart.png">
+            <img (click)="changeImageLeft()" 
+                class="icn-bar-button" type="image/x-icon" src="../../../assets/image/left.png">
+            <img (click)="changeImageRight()"
+                class="icn-bar-button" type="image/x-icon" src="../../../assets/image/right.png">
+            <img (click)="changePersonDescription()"
+                class="icn-bar-button" type="image/x-icon" src="../../../assets/image/menu.png">     
+            </div>
+    </div>        
+
+</div>

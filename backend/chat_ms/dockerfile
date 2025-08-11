@@ -1,0 +1,20 @@
+FROM node:19-alpine3.15 AS base
+RUN corepack enable pnpm
+WORKDIR /app
+
+FROM base AS prod-deps
+WORKDIR /app
+COPY package.json .
+RUN pnpm i -prod
+
+FROM base AS builder
+WORKDIR /app
+COPY package.json .
+RUN pnpm i
+COPY . .
+RUN pnpm run build
+
+FROM base
+WORKDIR /app
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist

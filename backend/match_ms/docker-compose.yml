@@ -1,0 +1,16 @@
+services:
+
+  match-ms:
+    container_name: match-ms
+    build: ./match_ms
+    command: node dist/src/main.js
+    ports:
+      - "80:4000"
+    environment:
+      - APP_PORT=4000
+      - RABBITMQ_HOST=amqps://mkipeipc:yEbSmguXcWKdCUV__rRllYFgn1Ni1LFb@jackal.rmq.cloudamqp.com/mkipeipc
+    networks:
+      - tinder-net
+
+networks:
+  tinder-net:

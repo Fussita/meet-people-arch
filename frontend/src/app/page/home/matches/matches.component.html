@@ -1,0 +1,19 @@
+
+
+<div class="matches-main">
+
+    @if ( this.listPerson.length == 0 ) {
+        NONE
+    } @else {
+        
+        @for(i of listPerson; track i) {
+            <div class="match-card">
+                
+                <img class="match-card-img" src={{i.image[0]}}>
+                <p class="match-card-name">{{ i.name }} </p>
+            </div>
+        }
+        
+    }
+    
+</div>

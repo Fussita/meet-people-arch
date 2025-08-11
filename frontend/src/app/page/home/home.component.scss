@@ -1,0 +1,82 @@
+
+@use '../../../styles.scss' as *;
+
+:root { 
+    --pr: #3498db; 
+}
+
+.icn-bar-button {
+    width: 40px;
+    height: 100%;
+    aspect-ratio: 1/1;
+    object-fit: scale-down;
+    cursor: pointer;
+}
+
+.home-main-cont {
+    background-color: var(--pr);
+    height: 100%;
+    display: grid;
+    grid-template-columns: 15% 1fr;
+}
+
+.home-title-cont {
+    display: flex;
+    margin-left: 35px;
+}
+
+.home-left-bar {
+    margin-top: 50px;
+}
+
+.home-bar {
+    padding: 40px 20px 20px 20px;  
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 100px 1fr;
+    border-right: 1px solid $primary-support-color;
+}
+
+.home-title {
+    margin-top: 20px;
+    margin-left: 5px;
+    color: red;
+    font-size: 40px;
+    cursor:pointer;
+    height: min-content;
+    font-family: fantasy;
+    display: none;
+}
+
+.home-subtitle-cont:hover {
+    background-color: $primary-support-color;
+}
+
+.home-subtitle-cont {
+    margin-top: 6px;
+    display: flex;
+    cursor: pointer;
+    gap: 25px;
+    align-items: center;
+    padding: 5px 0px 5px 25px;
+    border-radius: 8px;
+}
+
+.home-subtitle {
+    margin-top: 10px;
+    color: $font-color-primary;
+    font-size: 16px;
+    font-weight: bold;
+    height: min-content;
+
+}
+
+@media (max-width: 1200px) { 
+    .home-subtitle {
+        visibility: hidden;
+    }
+
+    .home-subtitle-cont {
+        width: 70px;
+    }
+}

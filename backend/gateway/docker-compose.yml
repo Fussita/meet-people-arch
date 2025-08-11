@@ -1,0 +1,16 @@
+services:
+
+  client-gateway:
+    container_name: client-gateway
+    build: ./gateway
+    environment:
+      - APP_PORT=4000
+      - RABBITMQ_HOST=amqps://mkipeipc:yEbSmguXcWKdCUV__rRllYFgn1Ni1LFb@jackal.rmq.cloudamqp.com/mkipeipc
+    ports:
+      - "80:4000"
+    command: node dist/main.js
+    networks:
+      - tinder-net
+
+networks:
+  tinder-net:

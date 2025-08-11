@@ -1,0 +1,35 @@
+<div class="sl-page-main-cont">
+    
+    <form class="form-main-cont" [formGroup]="loginForm" (ngSubmit)="sendPostLogin()"> 
+        <div class="gap-2 grid dark:text-custom-light sl-cont-grid">
+            
+          <div class="sl-text-description">
+              <h2 class="sl-title" style="font-weight: 800;">MEET PEOPLE!</h2>  
+            </div>  
+
+          @if ( isError && error ) {
+            <div style="color: red; font-weight: 800;">
+                <p>
+                  ERROR: {{error}}
+                </p>
+            </div>
+          }
+          
+            <div class="sl-cont-input">
+              <input class="sl-input" type="text" formControlName="email" placeholder="Email">
+            </div>
+
+          <div class="sl-cont-input" style="margin-top: 12px;">
+              <input class="sl-input" type="password" formControlName="password" placeholder="password">
+          </div>        
+        </div>
+        
+        <button  class="sl-submit-button" mat-stroked-button type="submit" >
+            <p class="sl-submit-button-text">Log In</p>
+        </button>
+        
+        <h2 class="cursor-pointer" (click)="goToSignUp()" style="font-size: 16px;">Don't u have an account?</h2>
+    </form>
+      
+
+</div>

@@ -1,0 +1,45 @@
+
+<div class="home-main-cont">
+
+    <div class="home-bar">
+        <div class="home-title-cont">
+            <p class="home-title">Tinder</p>
+        </div>
+        
+        <div class="home-left-bar">
+            <div (click)="goPeople()" class="home-subtitle-cont">
+                <div>
+                    <img class="icn-bar-button" type="image/x-icon" src="../../../assets/image/black_people.png">
+                </div>
+                <p class="home-subtitle">Personas</p>
+            </div>
+            
+            <div (click)="goMatches()" class="home-subtitle-cont">
+                <img class="icn-bar-button" type="image/x-icon" src="../../../assets/image/black_heart.png">
+                <p class="home-subtitle">Matches</p>
+            </div>
+            
+            <div (click)="goChat()" class="home-subtitle-cont">
+                <img class="icn-bar-button" type="image/x-icon" src="../../../assets/image/black_chat.png">
+                <p class="home-subtitle">Chat</p>
+            </div>
+            
+            <div class="home-subtitle-cont">
+                <img class="icn-bar-button" type="image/x-icon" src="../../../assets/image/black_settings.png">
+                <p class="home-subtitle">Perfil</p>
+            </div>
+
+            <div class="home-subtitle-cont" (click)="goLogOut()" >
+                <img class="icn-bar-button" type="image/x-icon" src="../../../assets/image/black_run.png">
+                <p class="home-subtitle">Log Out</p>
+            </div>
+
+        </div>
+
+    </div>
+    
+    <div class="home-right-side">
+        <router-outlet></router-outlet>
+    </div>
+    
+</div>

@@ -1,0 +1,19 @@
+
+$logo-color: #333;
+
+$font-color-primary: black;
+$font-color-secondary:rgb(104, 104, 104);
+
+$primary-color: white;
+$primary-support-color: gray;
+$secondary-color: rgb(210, 15, 15);
+
+html, body { height: 100%; }
+body { 
+    margin: 0; 
+    font-family: Roboto, "Helvetica Neue", sans-serif; 
+    background-color: $primary-color;
+}
+
+
+

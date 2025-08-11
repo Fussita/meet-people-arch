@@ -1,0 +1,55 @@
+
+<div class="chat-main">
+
+    @if ( this.syncro.length == 0 ) {
+        NONE
+    } @else {
+        
+        <div class="chat-list">
+            @for(i of syncro; track i) {
+                <div (click)="setActual(i.userId)" class="chat-card">
+                    <img class="chat-card-img" src={{i.image[0]}}>
+                    <p class="chat-card-name">{{ i.nameUser }} </p>
+                </div>
+            }
+        </div>
+        
+    }
+    
+    @if ( dialogShowed == true ) {
+        <div class="dialog-cont">
+
+            <div class="dialog-top">    
+                <div class="dialog-top-cont-img">
+                    <img class="dialog-top-img" src={{actualChat.image[0]}} />
+                    <p class="dialog-top-name">{{actualChat.nameUser}}</p>                
+                </div>
+                <button class="close-button" (click)="showDialog()"> X </button>
+            </div>
+            
+            <div class="dialog-body">    
+
+                @for (i of actualChat.message; track i) {
+                    @if( i.senderId == myId ) {
+                        <div class="dialog-message-send">
+                            <p class="dialog-text-send">{{i.content}}</p>
+                        </div>
+                    } @else {
+                        <div class="dialog-message-reply">
+                            <p class="dialog-text-reply">{{i.content}}</p>
+                        </div>
+                    }
+                } 
+            </div>
+
+            <div class="dialog-bottom">    
+                <form class="form-dialog" [formGroup]="input"> 
+                    <input (keyup.enter)="onEnterInput()" formControlName="text" class="dialog-input" type="text" placeholder="Message">
+                </form>
+            </div>
+
+
+        </div>
+    }
+    
+</div>

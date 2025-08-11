@@ -1,0 +1,169 @@
+
+
+.chat-card:hover{
+    background-color: rgb(101, 101, 101);
+}
+
+.chat-card {
+    cursor: pointer;
+    width: 400px;
+    height: min-content;    
+    display: flex;
+    background-color: rgb(31, 31, 31);
+    padding: 20px;
+    align-items: center;
+}
+
+.chat-card-name {
+    color: white;
+    margin-left: 40px;
+    font-size: 24px;
+}
+
+.chat-list {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    justify-content: center;
+}
+
+.form-dialog {
+    height: 100%;
+}
+
+.chat-card-img {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+}
+
+.chat-main {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    position: relative;
+    width: 100%; 
+}
+
+.dialog-father {
+    position: relative;
+    width: 100%; 
+    height: 400px; 
+    background-color: lightgray;
+}
+
+.dialog-body {
+    background-color: black;
+    overflow-y: scroll; /* Habilita la barra de desplazamiento vertical */
+    overflow-x: hidden; 
+    padding: 20px;
+    scrollbar-color: white black;
+}
+
+.dialog-message-reply {
+    height: min-content;
+    margin-top: 5px;
+}
+
+.dialog-message-send {
+    height: min-content;
+    margin-top: 5px;
+    text-align: right;
+}
+
+.dialog-text-send {
+    border-radius: 15px;
+    display: inline-block;
+    background-color: green;
+    color: white;
+    padding: 10px;
+    margin-left: 20%;
+    margin-right: 5%;
+}
+
+.dialog-text-reply {
+    border-radius: 15px;
+    display: inline-block;
+    margin-right: 10%;
+    margin-left: 5%;
+    margin-top: 5px;
+    background-color: rgb(43, 43, 43);
+    color: white;
+    padding: 10px;
+}
+
+.dialog-cont {
+    display: inline-block;
+    top: 50px; 
+    left: 50px;
+    position: absolute;
+    width: 400px;
+    height: 600px;
+    //z-index: 4;
+
+    border-radius: 40px;
+    display: grid;
+    grid-template-rows: 13% 1fr 10%;
+    
+}
+
+.dialog-top-cont-img {
+    padding: 10px;
+    padding-left: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.dialog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background-color:  rgb(42, 39, 39);
+}
+
+.close-button:hover {
+    background-color: rgb(72, 69, 69);
+    color: red;
+}
+
+.close-button {
+    cursor: pointer;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0);
+    border: 0px solid black;
+    color: white;
+    font-size: 24px;
+    width: 30px;
+    height: 30px;
+    margin-right: 20px;
+}
+
+.dialog-top-name {
+    margin-top: 10px;
+    margin-left: 15px;
+    color: white;
+    font-size: 24px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.dialog-input {
+    width: 95%;
+    height: 100%;
+    background-color: rgb(42, 39, 39);
+    color: white;
+    border: 0px solid black;
+    padding-left: 20px;
+    border-radius: 5px;
+}
+
+.dialog-bottom {
+    padding: 15px;
+    background-color: black;
+}
+
+.dialog-top-img {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+}

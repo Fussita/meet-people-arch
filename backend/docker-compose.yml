@@ -1,0 +1,91 @@
+services:
+
+  client-gateway:
+    depends_on:
+      - rabbitmq
+    container_name: client-gateway
+    build: ./gateway
+    ports:
+      - "80:3000"
+    command: node dist/main.js
+    env_file:
+      - ./gateway/.env-gateway
+    networks:
+      - tinder-net
+
+  auth-ms:
+    depends_on:
+      - mongodb
+      - rabbitmq
+    container_name: auth-ms
+    build: ./auth_ms
+    command: node dist/src/main.js
+    env_file:
+      - ./auth_ms/.env-auth
+    networks:
+      - tinder-net
+
+  like-ms:
+    depends_on:
+      - mongodb
+      - rabbitmq
+    container_name: like-ms
+    build: ./like_ms
+    command: node dist/src/main.js
+    env_file:
+      - ./like_ms/.env-like
+    networks:
+      - tinder-net
+
+  match-ms:
+    depends_on:
+      - rabbitmq
+    container_name: match-ms
+    build: ./match_ms
+    command: node dist/src/main.js
+    env_file:
+      - ./match_ms/.env-match
+    networks:
+      - tinder-net
+
+  chat-ms:
+    depends_on:
+      - rabbitmq
+      - mongodb
+    container_name: chat-ms
+    build: ./chat_ms
+    command: node dist/src/main.js
+    env_file:
+      - ./chat_ms/.env-chat
+    networks:
+      - tinder-net
+
+  rabbitmq:
+    image: rabbitmq:3.9-management
+    restart: always
+    container_name: rabbitmq
+    ports:
+      - 5672:5672
+      - 15672:15672
+    networks:
+      - tinder-net
+
+  mongodb:
+    image: mongo:8.0
+    container_name: mongodb
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_DATABASE=mongodb
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    volumes:
+      - mongodbVol:/data/db
+    networks:
+      - tinder-net
+
+volumes:
+  mongodbVol:
+
+networks:
+  tinder-net:
